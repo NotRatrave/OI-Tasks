@@ -1,0 +1,28 @@
+{
+    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+    "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+    "C_Cpp.default.cppStandard": "gnu++20",
+    "C_Cpp.default.defines": ["LOCAL"],
+    "C_Cpp.errorSquiggles": "enabled",
+    "task.saveBeforeRun": "always",
+    "terminal.integrated.profiles.windows": {
+        "Ubuntu (OI)": {
+            "path": "${env:windir}\\System32\\wsl.exe",
+            "args": [
+                "--distribution", "Ubuntu", "--exec", "bash", "-c",
+                "exec bash --rcfile \"$(wslpath -u \"$1\")\" -i",
+                "oi", "${workspaceFolder}\\.vscode\\oi.bashrc"
+            ],
+            "icon": "terminal-linux"
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Ubuntu (OI)",
+    "terminal.integrated.automationProfile.windows": {
+        "path": "${env:windir}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "args": ["-NoProfile"]
+    },
+    "files.exclude": {
+        "**/.build": true,
+        "**/*.debug.exe": true
+    }
+}

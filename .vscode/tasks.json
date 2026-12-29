@@ -1,0 +1,58 @@
+{
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder}" },
+    "presentation": { "clear": true, "reveal": "always", "panel": "shared" },
+    "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": ["relative", "${workspaceFolder}"]
+    },
+    "tasks": [
+        {
+            "label": "OI: Build",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-d", "Ubuntu", "--exec", "python3", ".vscode/oi.py", "build", "${relativeFile}"],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "OI: Run",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-d", "Ubuntu", "--exec", "python3", ".vscode/oi.py", "run", "${relativeFile}"],
+            "presentation": { "focus": true, "clear": true }
+        },
+        {
+            "label": "OI: Samples",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-d", "Ubuntu", "--exec", "python3", ".vscode/oi.py", "test", "${relativeFile}"],
+            "group": { "kind": "test", "isDefault": true }
+        },
+        {
+            "label": "OI: Sanitizers",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-d", "Ubuntu", "--exec", "python3", ".vscode/oi.py", "check", "${relativeFile}"],
+            "presentation": { "focus": true, "clear": true }
+        },
+        {
+            "label": "OI: Stress",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-d", "Ubuntu", "--exec", "python3", ".vscode/oi.py", "stress", "${relativeFile}"]
+        },
+        {
+            "label": "OI: Build for GDB",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=gnu++20", "-g", "-O0", "-DLOCAL", "-D_GLIBCXX_DEBUG",
+                "-Wall", "-Wextra", "-Wshadow",
+                "-fdebug-prefix-map=${file}=C:/oi/source.cpp",
+                "${file}", "-o", "${workspaceFolder}/.vscode/oi.debug.exe"
+            ],
+            "problemMatcher": "$gcc",
+            "presentation": { "reveal": "silent", "panel": "dedicated" }
+        }
+    ]
+}

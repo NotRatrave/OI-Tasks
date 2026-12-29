@@ -1,0 +1,9 @@
+.build/
+build/
+*.exe
+*.o
+*.obj
+*.gch
+*.pdb
+__pycache__/
+.oi-failure/

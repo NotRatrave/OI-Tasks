@@ -1,0 +1,42 @@
+{
+    "name": "oi-tools",
+    "displayName": "OI Tasks",
+    "description": "C++ starter and test shortcuts for the OI-Tasks workspace.",
+    "publisher": "local-oi",
+    "version": "1.0.1",
+    "engines": { "vscode": "^1.90.0" },
+    "main": "./extension.js",
+    "activationEvents": ["workspaceContains:.vscode/extensions/oi-tools/package.json"],
+    "capabilities": {
+        "untrustedWorkspaces": { "supported": false },
+        "virtualWorkspaces": { "supported": false }
+    },
+    "contributes": {
+        "keybindings": [
+            {
+                "key": "ctrl+f5",
+                "command": "workbench.action.tasks.runTask",
+                "args": "OI: Run",
+                "when": "oiTools.active && editorTextFocus && editorLangId == cpp && !inDebugMode"
+            },
+            {
+                "key": "f6",
+                "command": "workbench.action.tasks.runTask",
+                "args": "OI: Samples",
+                "when": "oiTools.active && editorTextFocus && editorLangId == cpp && !inDebugMode"
+            },
+            {
+                "key": "shift+f6",
+                "command": "workbench.action.tasks.runTask",
+                "args": "OI: Sanitizers",
+                "when": "oiTools.active && editorTextFocus && editorLangId == cpp && !inDebugMode"
+            },
+            {
+                "key": "f7",
+                "command": "workbench.action.tasks.runTask",
+                "args": "OI: Stress",
+                "when": "oiTools.active && editorTextFocus && editorLangId == cpp && !inDebugMode"
+            }
+        ]
+    }
+}
