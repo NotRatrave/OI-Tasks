@@ -26,20 +26,20 @@ struct query {
 void solve() {
     cin >> N >> K;
     vector<query> queries(K);
-    for (ll i = 0; i < K; ++i) {
+    for (int i = 0; i < K; ++i) {
         query ligma; cin >> ligma.a >> ligma.l >> ligma.d;
         queries[i] = ligma;
     }
-    ll cutoff = 150;
-    vector<vector<vll>> ansSmall(cutoff);
-    for (ll i = 1; i < cutoff; ++i) {
-        ansSmall[i].resize(i, vll(N / i + 1, 0));
+    int cutoff = 316;
+    vector<vector<vi>> ansSmall(cutoff);
+    for (int i = 1; i < cutoff; ++i) {
+        ansSmall[i].resize(i, vi(N / i + 1, 0));
     }
-    vll ansBig(N, 0);
+    vi ansBig(N, 0);
     for (auto &[a, l, d] : queries) {
         a--;
         if (d >= cutoff) {
-            for (ll i = a; (i - a + 1) / d < l; i += d) {
+            for (int i = a; (i - a + 1) / d < l; i += d) {
                 ansBig[i]++;
             }
             continue;
@@ -47,16 +47,16 @@ void solve() {
         ansSmall[d][a % d][a / d]++;
         if (sz(ansSmall[d][a % d]) > a / d + l) ansSmall[d][a % d][a / d + l]--;
     }
-    for (ll i = 1; i < cutoff; ++i) {
-        for (ll j = 0; j < i; ++j) {
+    for (int i = 1; i < cutoff; ++i) {
+        for (int j = 0; j < i; ++j) {
             for (int e = 1; e < sz(ansSmall[i][j]); ++e) {
                 ansSmall[i][j][e] += ansSmall[i][j][e - 1];
             }
         }
     }
-    for (ll i = 0; i < N; ++i) {
-        ll currentAns = 0;
-        for (ll j = 1; j < cutoff; ++j) {
+    for (int i = 0; i < N; ++i) {
+        int currentAns = 0;
+        for (int j = 1; j < cutoff; ++j) {
             currentAns += ansSmall[j][i % j][i / j];
         }
         cout << ansBig[i] + currentAns << ' ';
