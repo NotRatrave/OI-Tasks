@@ -30,16 +30,10 @@ void solve() {
         cin >> costs[i].l >> costs[i].r;
     }
 
-    if (N > 10) {
-        cout << 0 << "\n";
-        for (int i = 0; i < N; ++i) cout << i + 1 << ' ';
-        return;
-    }
-
     ll bestCost = 1e18 + 6676767;
     vi bestPermutation(N, -76);
     vi permutation(N);
-    for (int i = 0; i <= N; ++i) permutation[i] = i + 1;
+    for (int i = 0; i < N; ++i) permutation[i] = i + 1;
     do {
         if (permutation[0] != S) continue;
         int last = S;
@@ -56,7 +50,7 @@ void solve() {
         //cout << totalCost << ' ';
     } while(next_permutation(all(permutation)));
     cout << bestCost << "\n";
-    for (auto ligma : bestPermutation) cout << ligma << ' ';
+    // for (auto ligma : bestPermutation) cout << ligma << ' ';
 }
 
 int main() {
