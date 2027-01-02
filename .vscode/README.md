@@ -3,16 +3,20 @@
 Open the repository root in Windows VS Code. Keep the C++ file you want to run focused.
 The local **OI Tasks** extension fills newly created empty C++ files while the workspace
 is open. Edit [template.cpp.txt](template.cpp.txt) to change future starters.
+All build and test commands use `-std=c++23`. IntelliSense also uses C++23.
 
 | Shortcut | Action |
 | --- | --- |
-| Ctrl+Shift+B | Compile with Ubuntu GCC, GNU C++20 and `-O2` into the problem's `.build/` folder |
+| Ctrl+Shift+B | Compile with Ubuntu GCC and `-O2` into the problem's `.build/` folder |
 | Ctrl+F5 | Compile and run in Ubuntu with terminal input |
 | F5 | Debug with MSYS2 GDB and breakpoints |
 | F6 | Run the sample tests |
 | Shift+F6 | Run samples with AddressSanitizer, UndefinedBehaviorSanitizer and checked STL containers, or read terminal input if there are no samples |
 | F7 | Compare the solution against a brute force implementation on 1,000 generated tests |
 
+The optimized WSL builds (Ctrl+Shift+B, Ctrl+F5, F6 and F7) enable
+`-D_GLIBCXX_ASSERTIONS` so out-of-bounds `std::vector` indexing stops the program.
+Use Shift+F6 for deeper checks, including memory errors in raw arrays.
 Use `dbg(value)` to print to standard error during F5 and Shift+F6.
 The **Tasks: Run Task** menu also lists the OI commands.
 
@@ -54,11 +58,12 @@ python3 .vscode/oi.py stress "Liczby Względnie Pierwsze/main.cpp" --seed 42 --c
 
 ## Local setup
 
-The tasks use the Ubuntu WSL distribution with `g++` and `python3`. The workspace
-terminal sources your usual Bash profile and restores the folder selected in VS Code.
+The Ubuntu WSL tasks use Python 3 and prefer `g++-14`. If it is unavailable,
+the runner uses `g++` with the same C++23 flags. The workspace terminal sources
+your usual Bash profile and restores the folder selected in VS Code.
 IntelliSense and F5 use MSYS2 UCRT64 at `C:/msys64/ucrt64`. F5 runs from the
 repository root. The debugger maps the virtual path `C:/oi/source.cpp` back to
 the active source so Windows GDB can stop in folders with Polish characters.
 
-On a new Windows machine, install the Microsoft C/C++ extension and the local
-[OI Tasks extension](extensions/oi-tools) from the workspace recommendations.
+For a new Windows machine, follow the [laptop setup guide](../SETUP.md).
+It includes a prompt for Codex, extension installation and a quick test.

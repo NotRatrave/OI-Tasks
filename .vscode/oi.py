@@ -4,25 +4,28 @@ import argparse
 import os
 from pathlib import Path
 import secrets
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import time
 
 OUTPUT_PREVIEW_LIMIT = 5
+CXX = shutil.which("g++-14") or "g++"
 
 
 def build(source, target, check=False):
-    flags = ["-std=gnu++20", "-Wall", "-Wextra", "-Wshadow"]
+    flags = ["-std=c++23", "-Wall", "-Wextra", "-Wshadow"]
     if check:
         flags += [
             "-Og", "-g", "-DLOCAL", "-D_GLIBCXX_DEBUG", "-fno-omit-frame-pointer",
             "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
         ]
     else:
-        flags.append("-O2")
-    print(f"Compiling {source}", flush=True)
-    subprocess.run(["g++", *flags, source, "-o", target], check=True)
+        flags += ["-O2", "-D_GLIBCXX_ASSERTIONS"]
+    print(f"Compiling {source} with {CXX} (C++23)", flush=True)
+    subprocess.run([CXX, *flags, source, "-o", target], check=True)
     return target.resolve()
 
 
@@ -33,6 +36,9 @@ def execute(program, data, timeout, *args):
         )
     except subprocess.TimeoutExpired as error:
         return error.stdout or b"", f"timeout after {timeout:g}s"
+    if result.returncode < 0:
+        signum = -result.returncode
+        return result.stdout, f"signal {signum} ({signal.strsignal(signum)})"
     status = f"exit code {result.returncode}" if result.returncode else ""
     return result.stdout, status
 

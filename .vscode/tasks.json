@@ -46,7 +46,7 @@
             "type": "process",
             "command": "C:/msys64/ucrt64/bin/g++.exe",
             "args": [
-                "-std=gnu++20", "-g", "-O0", "-DLOCAL", "-D_GLIBCXX_DEBUG",
+                "-std=c++23", "-g", "-O0", "-DLOCAL", "-D_GLIBCXX_DEBUG",
                 "-Wall", "-Wextra", "-Wshadow",
                 "-fdebug-prefix-map=${file}=C:/oi/source.cpp",
                 "${file}", "-o", "${workspaceFolder}/.vscode/oi.debug.exe"
